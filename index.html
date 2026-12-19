@@ -1,727 +1,456 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AIM Academy | IIT-JEE, NEET & Board Coaching in Nagpur</title>
-  <meta name="description" content="AIM Academy (AIM IIT Medical), Nagpur - Premier coaching for IIT-JEE, NEET, CBSE & Maharashtra State Board (SSC/HSC) in Nandanvan & Vaishali Nagar." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --navy: #212541;
-      --navy-dark: #16192e;
-      --red: #d9281c;
-      --red-dark: #b51f15;
-      --bg-light: #f4f7fc;
-      --bg-white: #ffffff;
-      --text-main: #1e2438;
-      --text-muted: #55607a;
-      --border: #dce4f2;
-      --whatsapp: #25d366;
-      --whatsapp-dark: #1da851;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Poppins', sans-serif;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg-light);
-      color: var(--text-main);
-      line-height: 1.6;
-    }
-
-    /* Navbar */
-    header {
-      background: var(--bg-white);
-      border-bottom: 2px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: 0 2px 10px rgba(33, 37, 65, 0.06);
-    }
-
-    .nav-container {
-      max-width: 1150px;
-      margin: auto;
-      padding: 12px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-    }
-
-    .brand img {
-      height: 52px;
-      width: 52px;
-      object-fit: contain;
-      border-radius: 50%;
-    }
-
-    .brand-text h1 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      line-height: 1.1;
-      color: var(--navy);
-      letter-spacing: 0.5px;
-    }
-
-    .brand-text h1 span {
-      color: var(--red);
-    }
-
-    .brand-text p {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      font-weight: 600;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: var(--navy);
-      font-weight: 600;
-      font-size: 0.92rem;
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--red);
-    }
-
-    .nav-btn {
-      background: var(--red);
-      color: #fff !important;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      transition: background 0.2s;
-    }
-
-    .nav-btn:hover {
-      background: var(--red-dark);
-    }
-
-    /* Hero Section */
-    .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, #2d345c 60%, #1a2240 100%);
-      color: #fff;
-      padding: 70px 20px 80px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      bottom: -40px;
-      left: 0;
-      width: 100%;
-      height: 80px;
-      background: var(--bg-light);
-      transform: skewY(-2deg);
-    }
-
-    .hero-container {
-      max-width: 1150px;
-      margin: auto;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 40px;
-      align-items: center;
-      position: relative;
-      z-index: 2;
-    }
-
-    .badge {
-      display: inline-block;
-      background: rgba(217, 40, 28, 0.2);
-      border: 1px solid rgba(255, 110, 100, 0.5);
-      color: #ffd5d2;
-      padding: 6px 14px;
-      border-radius: 30px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
-    .hero h2 {
-      font-size: 2.5rem;
-      line-height: 1.2;
-      font-weight: 800;
-      margin-bottom: 16px;
-    }
-
-    .hero h2 span {
-      color: #ff5b4f;
-    }
-
-    .hero p {
-      font-size: 1.02rem;
-      color: #dce4f5;
-      margin-bottom: 26px;
-      max-width: 560px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      transition: transform 0.15s, background 0.2s;
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-red {
-      background: var(--red);
-      color: #fff;
-    }
-
-    .btn-red:hover {
-      background: var(--red-dark);
-    }
-
-    .btn-navy {
-      background: var(--navy);
-      color: #fff;
-    }
-
-    .btn-navy:hover {
-      background: var(--navy-dark);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: #fff;
-      border: 2px solid rgba(255, 255, 255, 0.7);
-    }
-
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    .hero-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 18px;
-      padding: 28px;
-      text-align: center;
-      backdrop-filter: blur(8px);
-    }
-
-    .hero-card img {
-      width: 140px;
-      height: 140px;
-      object-fit: contain;
-      background: #fff;
-      padding: 10px;
-      border-radius: 50%;
-      margin-bottom: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .stat-box {
-      background: rgba(255, 255, 255, 0.1);
-      padding: 12px 10px;
-      border-radius: 10px;
-    }
-
-    .stat-box strong {
-      display: block;
-      font-size: 1.1rem;
-      color: #fff;
-    }
-
-    .stat-box span {
-      font-size: 0.78rem;
-      color: #d0daf0;
-    }
-
-    /* Section Styling */
-    section {
-      padding: 65px 20px;
-      max-width: 1150px;
-      margin: auto;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 42px;
-    }
-
-    .section-title span {
-      color: var(--red);
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-    }
-
-    .section-title h2 {
-      font-size: 2rem;
-      color: var(--navy);
-      font-weight: 800;
-      margin-top: 6px;
-    }
-
-    .section-title p {
-      color: var(--text-muted);
-      max-width: 600px;
-      margin: 8px auto 0;
-      font-size: 0.95rem;
-    }
-
-    /* Courses Grid */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .card {
-      background: var(--bg-white);
-      border-radius: 16px;
-      padding: 28px;
-      border: 1px solid var(--border);
-      box-shadow: 0 6px 20px rgba(33, 37, 65, 0.04);
-      transition: transform 0.2s, box-shadow 0.2s;
-      border-top: 4px solid var(--navy);
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 26px rgba(33, 37, 65, 0.09);
-      border-top-color: var(--red);
-    }
-
-    .card-tag {
-      display: inline-block;
-      background: #e9effa;
-      color: var(--navy);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      margin-bottom: 12px;
-    }
-
-    .card h3 {
-      color: var(--navy);
-      font-size: 1.25rem;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-bottom: 14px;
-    }
-
-    .card ul {
-      list-style: none;
-      font-size: 0.88rem;
-      color: var(--text-main);
-    }
-
-    .card ul li {
-      padding: 4px 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .card ul li::before {
-      content: "✔";
-      color: var(--red);
-      font-weight: bold;
-    }
-
-    /* Portals Strip */
-    .portal-section {
-      background: var(--bg-white);
-      border-radius: 20px;
-      padding: 36px 32px;
-      border: 1px solid var(--border);
-      box-shadow: 0 8px 24px rgba(33, 37, 65, 0.05);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-      border-left: 6px solid var(--red);
-    }
-
-    .portal-text h3 {
-      color: var(--navy);
-      font-size: 1.4rem;
-      font-weight: 800;
-    }
-
-    .portal-text p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-top: 4px;
-    }
-
-    .portal-btns {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    /* Branches Grid */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 26px;
-    }
-
-    .branch-card {
-      background: var(--bg-white);
-      border-radius: 16px;
-      padding: 30px;
-      border: 1px solid var(--border);
-      box-shadow: 0 6px 20px rgba(33, 37, 65, 0.05);
-      border-top: 5px solid var(--red);
-    }
-
-    .branch-badge {
-      display: inline-block;
-      background: #fdecec;
-      color: var(--red);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 20px;
-      margin-bottom: 10px;
-    }
-
-    .branch-card h3 {
-      font-size: 1.35rem;
-      color: var(--navy);
-      margin-bottom: 12px;
-    }
-
-    .branch-info {
-      font-size: 0.94rem;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-    }
-
-    .branch-info strong {
-      color: var(--navy);
-    }
-
-    .branch-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn-wa {
-      background: var(--whatsapp);
-      color: #fff;
-    }
-
-    .btn-wa:hover {
-      background: var(--whatsapp-dark);
-    }
-
-    /* Footer */
-    footer {
-      background: var(--navy);
-      color: #dce4f5;
-      padding: 40px 20px 24px;
-      margin-top: 40px;
-    }
-
-    .footer-inner {
-      max-width: 1150px;
-      margin: auto;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 24px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .footer-brand h4 {
-      color: #fff;
-      font-size: 1.25rem;
-      margin-bottom: 6px;
-    }
-
-    .footer-brand h4 span {
-      color: #ff5b4f;
-    }
-
-    .footer-brand p {
-      font-size: 0.88rem;
-      max-width: 340px;
-      color: #b8c4e0;
-    }
-
-    .footer-links h5 {
-      color: #fff;
-      font-size: 0.95rem;
-      margin-bottom: 10px;
-    }
-
-    .footer-links a {
-      display: block;
-      color: #b8c4e0;
-      text-decoration: none;
-      font-size: 0.88rem;
-      margin-bottom: 6px;
-    }
-
-    .footer-links a:hover {
-      color: #fff;
-    }
-
-    .copyright {
-      text-align: center;
-      font-size: 0.82rem;
-      color: #9aa8c7;
-      margin-top: 20px;
-    }
-
-    /* Responsive */
-    @media (max-width: 850px) {
-      .hero-container,
-      .grid-3,
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-
-      .hero h2 {
-        font-size: 2rem;
-      }
-
-      .nav-container {
-        justify-content: center;
-        text-align: center;
-      }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AIM Academy | IIT-JEE, NEET & Board Coaching in Nagpur</title>
+<meta name="description" content="AIM Academy (AIM IIT Medical), Nagpur - Gajraj Sir's AIM Academy: JEE Mains + Advanced, NEET, NDA, MHT-CET and 9th-12th CBSE/State Board coaching in Nagpur (Nandanvan & Vaishali Nagar). Hostel, AC classrooms, test series. Free demo class." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="AIM Academy Nagpur | IIT-JEE, NEET & Boards" />
+<meta property="og:description" content="Coaching for IIT-JEE, NEET, CBSE & State Board. Weekly tests, doubt solving, parent portal. Book a free demo class." />
+<meta property="og:image" content="logo.png" />
+<meta name="theme-color" content="#212541" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23212541'/%3E%3Ctext x='50' y='66' font-size='44' font-weight='800' text-anchor='middle' fill='%23ff5b4f' font-family='Arial'%3EAIM%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"EducationalOrganization","name":"AIM Academy (AIM IIT & Medical Academy)","description":"Coaching for IIT-JEE, NEET, CBSE and Maharashtra State Board in Nagpur","url":"https://aimiitmedicalnagpur.in","logo":"logo.png",
+"department":[
+{"@type":"EducationalOrganization","name":"AIM Academy Nandanvan","telephone":"+918446209780","address":{"@type":"PostalAddress","streetAddress":"2nd Floor, Nandanvan Cement Road, Opp. Nirmal Bank","addressLocality":"Nagpur","addressRegion":"Maharashtra","addressCountry":"IN"}},
+{"@type":"EducationalOrganization","name":"AIM Academy Vaishali Nagar","telephone":"+917721002907","address":{"@type":"PostalAddress","streetAddress":"Pl. No. 95, First Floor, Vaishali Nagar Main Road, Opp. Olive Hospital","addressLocality":"Nagpur","addressRegion":"Maharashtra","addressCountry":"IN"}}]}
+</script>
+<style>
+:root{--navy:#212541;--navy-d:#16192e;--red:#d9281c;--red-d:#b51f15;--bg:#f4f7fc;--white:#fff;--text:#1e2438;--muted:#55607a;--border:#dce4f2;--wa:#25d366;--wa-d:#1da851}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--text);line-height:1.6;padding-bottom:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+.topbar{background:var(--red);color:#fff;text-align:center;font-size:.85rem;font-weight:600;padding:8px 14px}
+.topbar a{color:#fff;text-decoration:underline;margin-left:6px}
+
+header{background:var(--white);border-bottom:2px solid var(--border);position:sticky;top:0;z-index:1000;box-shadow:0 2px 10px rgba(33,37,65,.06)}
+.nav{max-width:1150px;margin:auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:50px;width:50px;object-fit:contain;border-radius:50%}
+.brand h1{font-size:1.3rem;font-weight:800;line-height:1.1;color:var(--navy)}
+.brand h1 span{color:var(--red)}
+.brand p{font-size:.7rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--navy);font-weight:600;font-size:.9rem}
+nav a:hover{color:var(--red)}
+nav .nav-btn{background:var(--red);color:#fff;padding:8px 16px;border-radius:8px}
+nav .nav-btn:hover{background:var(--red-d);color:#fff}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;border:none;transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-d)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy-d)}
+.btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{background:var(--wa-d)}
+.btn-out{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}.btn-out:hover{background:rgba(255,255,255,.12)}
+
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#2d345c 60%,#1a2240 100%);color:#fff;padding:64px 20px 90px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;bottom:-40px;left:0;width:100%;height:80px;background:var(--bg);transform:skewY(-2deg)}
+.hero-in{max-width:1150px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;position:relative;z-index:2}
+.badge{display:inline-block;background:rgba(217,40,28,.2);border:1px solid rgba(255,110,100,.5);color:#ffd5d2;padding:6px 14px;border-radius:30px;font-size:.82rem;font-weight:600;margin-bottom:16px}
+.hero h2{font-size:2.5rem;line-height:1.2;font-weight:800;margin-bottom:16px}
+.hero h2 span{color:#ff5b4f}
+.hero p{color:#dce4f5;margin-bottom:24px;max-width:560px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:26px;text-align:center}
+.hero-card img{width:120px;height:120px;object-fit:contain;background:#fff;padding:10px;border-radius:50%;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.stat{background:rgba(255,255,255,.1);padding:12px 8px;border-radius:10px}
+.stat strong{display:block;font-size:1.5rem;font-weight:800}
+.stat span{font-size:.78rem;color:#d0daf0}
+
+section{padding:60px 20px;max-width:1150px;margin:auto}
+.title{text-align:center;margin-bottom:38px}
+.title span{color:var(--red);font-weight:700;font-size:.85rem}
+.title h2{font-size:2rem;color:var(--navy);font-weight:800}
+.title p{color:var(--muted);max-width:600px;margin:6px auto 0;font-size:.95rem}
+
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--white);border-radius:16px;padding:26px;border:1px solid var(--border);border-top:4px solid var(--navy);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-top-color:var(--red)}
+.tag{display:inline-block;background:#e9effa;color:var(--navy);font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:6px;margin-bottom:10px}
+.card h3{color:var(--navy);font-size:1.2rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+.card ul{list-style:none;font-size:.88rem}
+.card li{padding:3px 0;display:flex;gap:8px}
+.card li::before{content:"✔";color:var(--red);font-weight:700}
+.card .btn{margin-top:14px;width:100%;padding:10px}
+
+/* Reveal only on scroll for lower sections */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+
+/* Results */
+.tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.tabs button{background:var(--white);border:2px solid var(--border);color:var(--navy);font-weight:600;font-size:.88rem;padding:8px 20px;border-radius:30px;cursor:pointer}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.res{position:relative;aspect-ratio:3/4;background:#e9effa;border-radius:14px;overflow:hidden;border:1px solid var(--border);cursor:zoom-in}
+.res img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.res:hover img{transform:scale(1.04)}
+.res.empty{cursor:default;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem;font-weight:600;text-align:center;padding:10px}
+.res.empty img{display:none}
+.res.empty::after{content:"Result photo yahan aayegi"}
+.res.hide{display:none}
+.lb{position:fixed;inset:0;background:rgba(10,12,24,.92);z-index:3000;display:none;align-items:center;justify-content:center;padding:20px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:92vh;border-radius:10px}
+.lb button{position:absolute;top:14px;right:18px;background:#fff;border:none;border-radius:50%;width:40px;height:40px;font-size:1.3rem;cursor:pointer}
+
+/* Demo banner */
+.demo{background:linear-gradient(135deg,var(--red),#a81b11);color:#fff;border-radius:20px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.demo h3{font-size:1.6rem;font-weight:800}
+.demo p{color:#ffe2df;max-width:560px}
+.demo .btn{background:#fff;color:var(--red)}
+
+/* Why us */
+.why{text-align:center;background:var(--white);border:1px solid var(--border);border-radius:16px;padding:24px 16px}
+.why b{display:block;font-size:2rem}
+.why h4{color:var(--navy);font-size:1rem;margin:4px 0}
+.why p{font-size:.84rem;color:var(--muted)}
+
+/* Testimonials */
+.quote{background:var(--white);border:1px solid var(--border);border-left:5px solid var(--red);border-radius:14px;padding:24px}
+.quote p{font-size:.93rem;margin-bottom:12px}
+.quote strong{color:var(--navy);font-size:.88rem}
+.quote small{display:block;color:var(--muted)}
+
+/* Portals */
+.portal{background:var(--white);border-radius:20px;padding:34px 30px;border:1px solid var(--border);border-left:6px solid var(--red);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
+.portal h3{color:var(--navy);font-size:1.4rem;font-weight:800}
+.portal p{color:var(--muted);font-size:.92rem}
+
+/* Form */
+.formwrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}
+.formwrap h2{font-size:2rem;color:var(--navy);font-weight:800;margin-bottom:10px}
+.formwrap ul{list-style:none;margin-top:14px}
+.formwrap li{padding:4px 0;color:var(--muted)}
+.formwrap li::before{content:"✔ ";color:var(--red);font-weight:700}
+form{background:var(--white);border:1px solid var(--border);border-radius:18px;padding:26px;box-shadow:0 8px 24px rgba(33,37,65,.06)}
+label{display:block;font-size:.82rem;font-weight:600;color:var(--navy);margin-bottom:4px}
+input,select{width:100%;padding:11px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:.93rem;margin-bottom:14px;background:#fff;color:var(--text)}
+input:focus,select:focus{outline:none;border-color:var(--red)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form .btn{width:100%}
+.msg{margin-top:12px;font-size:.9rem;font-weight:600;text-align:center}
+.msg.ok{color:#188a4a}.msg.err{color:var(--red)}
+
+/* FAQ */
+details{background:var(--white);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;padding:0 20px}
+summary{cursor:pointer;font-weight:600;color:var(--navy);padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;color:var(--red);line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);font-size:.92rem;padding-bottom:16px}
+
+/* Branches */
+.branch{background:var(--white);border-radius:16px;border:1px solid var(--border);border-top:5px solid var(--red);overflow:hidden}
+.branch-b{padding:26px}
+.bb{display:inline-block;background:#fdecec;color:var(--red);font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.branch h3{font-size:1.3rem;color:var(--navy);margin-bottom:10px}
+.branch .info{font-size:.92rem;color:var(--muted);margin-bottom:16px}
+.branch .info strong{color:var(--navy)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.branch iframe{width:100%;height:230px;border:0;display:block}
+
+footer{background:var(--navy);color:#dce4f5;padding:40px 20px 24px;margin-top:30px}
+.fin{max-width:1150px;margin:auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.12)}
+.fin h4{color:#fff;font-size:1.2rem;margin-bottom:6px}
+.fin h4 span{color:#ff5b4f}
+.fin p{font-size:.88rem;max-width:340px;color:#b8c4e0}
+.fin h5{color:#fff;font-size:.95rem;margin-bottom:8px}
+.fin a{display:block;color:#b8c4e0;text-decoration:none;font-size:.88rem;margin-bottom:5px}
+.fin a:hover{color:#fff}
+.copy{text-align:center;font-size:.8rem;color:#9aa8c7;margin-top:18px}
+.copy a{color:#7d8bb0;text-decoration:none;margin-left:10px;font-size:.75rem}
+
+/* Floating */
+.fab{position:fixed;right:20px;bottom:22px;width:58px;height:58px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:1500;text-decoration:none;font-size:1.8rem;animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.sticky{display:none}
+
+@media(max-width:850px){
+.hero-in,.g3,.g2,.formwrap{grid-template-columns:1fr}
+.g4{grid-template-columns:1fr 1fr}
+.hero h2{font-size:1.9rem}
+.nav{justify-content:center;text-align:center}
+nav{justify-content:center;gap:12px}
+.fab{display:none}
+.sticky{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:1500;background:var(--white);border-top:2px solid var(--border);box-shadow:0 -4px 14px rgba(0,0,0,.1)}
+.sticky a{padding:12px 4px;text-align:center;font-weight:700;font-size:.85rem;text-decoration:none}
+.sticky a:nth-child(1){color:var(--navy)}
+.sticky a:nth-child(2){background:var(--wa);color:#fff}
+.sticky a:nth-child(3){background:var(--red);color:#fff}
+footer{padding-bottom:80px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+.banner{max-width:640px;margin:auto;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 10px 30px rgba(33,37,65,.12);cursor:zoom-in}
+.banner img{width:100%;height:auto;display:block}
+.lb{overflow:auto;align-items:flex-start!important}
+.lb img{max-height:none!important;width:min(100%,900px);margin:auto}
+.lb button{position:fixed}
+</style>
 </head>
 <body>
 
-  <!-- Header -->
-  <header>
-    <div class="nav-container">
-      <a href="#" class="brand">
-        <img src="logo.png" alt="AIM Academy Logo" onerror="this.style.display='none'">
-        <div class="brand-text">
-          <h1><span>AIM</span> ACADEMY</h1>
-          <p>IIT-JEE • NEET • Boards | Nagpur</p>
-        </div>
-      </a>
-      <nav>
-        <a href="#courses">Courses</a>
-        <a href="#portals">Portals</a>
-        <a href="#branches">Branches</a>
-        <a href="#branches" class="nav-btn">Enroll Now</a>
-      </nav>
-    </div>
-  </header>
+<div class="topbar">🎯 Free Demo Class & Scholarship Test — Limited Seats! <a href="#enquiry">Register now</a></div>
 
-  <!-- Hero Section -->
-  <section class="hero" style="max-width: 100%; margin: 0;">
-    <div class="hero-container">
-      <div>
-        <div class="badge">🎓 Admissions Open for 2026–27 Batch</div>
-        <h2>Your Goal, Our Guidance — <span>AIM Academy</span> Nagpur</h2>
-        <p>Focused coaching for IIT-JEE, NEET, CBSE, and Maharashtra State Board (SSC & HSC) with weekly test series, personal mentoring, and live parent progress tracking.</p>
-        <div class="hero-actions">
-          <a href="#branches" class="btn btn-red">📞 Contact Our Branches</a>
-          <a href="https://parents.aimiitmedicalnagpur.in" target="_blank" class="btn btn-outline">👨‍👩‍👧 Parent Portal</a>
-        </div>
-      </div>
+<header>
+  <div class="nav">
+    <a href="#" class="brand">
+      <img src="logo.png" alt="AIM Academy Logo" onerror="this.style.display='none'">
+      <div><h1><span>AIM</span> ACADEMY</h1><p>Gajraj Sir's • IIT-JEE • NEET • Boards</p></div>
+    </a>
+    <nav>
+      <a href="#courses">Courses</a>
+      <a href="#results">Results</a>
+      <a href="#batches">Batches</a>
+      <a href="#faq">FAQ</a>
+      <a href="#branches">Branches</a>
+      <a href="#enquiry" class="nav-btn">Enroll Now</a>
+    </nav>
+  </div>
+</header>
 
-      <div class="hero-card">
-        <img src="logo.png" alt="AIM Academy" onerror="this.style.display='none'">
-        <h3 style="font-size: 1.25rem; font-weight: 700;">AIM IIT & Medical Academy</h3>
-        <p style="font-size: 0.85rem; color: #d0daf0; margin-top: 4px;">Building Strong Concepts & Top Results</p>
-        <div class="hero-stats">
-          <div class="stat-box">
-            <strong>2</strong>
-            <span>Nagpur Branches</span>
-          </div>
-          <div class="stat-box">
-            <strong>Weekly</strong>
-            <span>Test Series & Alerts</span>
-          </div>
-        </div>
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-in">
+    <div>
+      <div class="badge">🎓 Admissions Open for 2026–27 Batch</div>
+      <h2>Your Goal, Our Guidance — <span>AIM Academy</span> Nagpur</h2>
+      <p>Focused coaching for IIT-JEE, NEET, CBSE and Maharashtra State Board (SSC & HSC) with weekly test series, personal mentoring and live parent progress tracking.</p>
+      <div class="hero-actions">
+        <a href="#enquiry" class="btn btn-red">🎯 Book Free Demo Class</a>
+        <a href="https://parent.aimiitmedicalnagpur.in" target="_blank" rel="noopener" class="btn btn-out">👨‍👩‍👧 Parent Portal</a>
       </div>
     </div>
-  </section>
+    <div class="hero-card">
+      <img src="logo.png" alt="AIM Academy" onerror="this.style.display='none'">
+      <h3 style="font-size:1.2rem">AIM IIT & Medical Academy</h3>
+      <p style="font-size:.85rem;color:#d0daf0;margin:4px 0 0">Building Strong Concepts & Top Results</p>
+      <div class="stats">
+        <div class="stat"><strong><span data-count="90">90</span>+</strong><span>Achievers & Selections</span></div>
+        <div class="stat"><strong><span data-count="2">2</span></strong><span>Nagpur Branches</span></div>
+        <div class="stat"><strong>9th–12th</strong><span>CBSE / State Board</span></div>
+        <div class="stat"><strong>Weekly</strong><span>Tests & Alerts</span></div>
+      </div>
+    </div>
+  </div>
+</div>
 
-  <!-- Courses Section -->
-  <section id="courses">
-    <div class="section-title">
-      <span>What We Offer</span>
-      <h2>Our Academic Programs</h2>
-      <p>Structured batches designed to build strong fundamentals and exam confidence.</p>
+<!-- Courses -->
+<section id="courses">
+  <div class="title rv"><span>What We Offer</span><h2>Our Academic Programs</h2><p>Structured batches built for strong fundamentals and exam confidence.</p></div>
+  <div class="g3">
+    <div class="card rv">
+      <span class="tag">Entrance Exam</span><h3>IIT-JEE (Main & Adv)</h3>
+      <p>Concept-first preparation for Physics, Chemistry and Mathematics.</p>
+      <ul><li>Daily Practice Problems (DPP)</li><li>Weekly JEE Pattern Tests</li><li>Dedicated Doubt Solving</li></ul>
+      <a href="#enquiry" class="btn btn-navy" data-course="IIT-JEE">Enquire for JEE</a>
     </div>
-    <div class="grid-3">
-      <div class="card">
-        <span class="card-tag">Entrance Exam</span>
-        <h3>IIT-JEE (Main & Adv)</h3>
-        <p>Concept-first preparation for Physics, Chemistry, and Mathematics.</p>
-        <ul>
-          <li>Daily Practice Problems (DPP)</li>
-          <li>Weekly JEE Pattern Tests</li>
-          <li>Dedicated Doubt Solving</li>
-        </ul>
-      </div>
-      <div class="card">
-        <span class="card-tag">Medical Entrance</span>
-        <h3>NEET (UG)</h3>
-        <p>Complete NCERT-focused coaching for Biology, Physics, and Chemistry.</p>
-        <ul>
-          <li>Line-by-Line NCERT Coverage</li>
-          <li>Regular OMR Mock Tests</li>
-          <li>Individual Score Analysis</li>
-        </ul>
-      </div>
-      <div class="card">
-        <span class="card-tag">School & Boards</span>
-        <h3>CBSE & State Board</h3>
-        <p>Strong foundation and board exam mastery for Classes 9th to 12th (SSC & HSC).</p>
-        <ul>
-          <li>Full Syllabus Revision</li>
-          <li>PYQ & Model Paper Practice</li>
-          <li>Parent Performance Updates</li>
-        </ul>
-      </div>
+    <div class="card rv">
+      <span class="tag">Medical & Other Entrances</span><h3>NEET, NDA & MHT-CET</h3>
+      <p>NCERT-focused coaching for NEET, plus preparation for NDA and MHT-CET.</p>
+      <ul><li>Line-by-Line NCERT Coverage</li><li>Regular OMR Mock Tests</li><li>Individual Score Analysis</li></ul>
+      <a href="#enquiry" class="btn btn-navy" data-course="NEET">Enquire for NEET</a>
     </div>
-  </section>
+    <div class="card rv">
+      <span class="tag">School & Boards</span><h3>CBSE & State Board</h3>
+      <p>Strong foundation and board exam mastery for Classes 9th to 12th (SSC & HSC).</p>
+      <ul><li>Full Syllabus Revision</li><li>PYQ & Model Paper Practice</li><li>Parent Performance Updates</li></ul>
+      <a href="#enquiry" class="btn btn-navy" data-course="Board (CBSE/State)">Enquire for Boards</a>
+    </div>
+  </div>
+</section>
 
-  <!-- Online Portals -->
-  <section id="portals" style="padding-top: 10px;">
-    <div class="portal-section">
-      <div class="portal-text">
-        <h3>Digital Student & Parent Portals</h3>
-        <p>Check attendance, weekly test scores, and important academy updates online anytime.</p>
-      </div>
-      <div class="portal-btns">
-        <a href="https://parents.aimiitmedicalnagpur.in" target="_blank" class="btn btn-red">Parent Portal Login</a>
-        <a href="https://aimacademycrm.aimiitmedicalnagpur.in" target="_blank" class="btn btn-navy">Staff / CRM Login</a>
-      </div>
-    </div>
-  </section>
+<!-- Results -->
+<section id="results" style="padding-top:20px">
+  <div class="title rv"><span>Our Pride</span><h2>Our Aim Achievers</h2><p>IIT, NIT, GMC, MBBS, BAMS aur top JEE / Board scorers. Photo par tap karke bada dekho.</p></div>
+  <!-- EDIT: banner badalna ho to results-banner.jpg replace kar do -->
+  <div class="banner rv" id="banner" title="Tap to enlarge"><img src="results-banner.jpg" width="1400" height="2163" loading="lazy" alt="AIM Academy achievers: IIT, NIT, GMC, MBBS and BAMS selections and top JEE scores"></div>
+</section>
+<div class="lb" id="lb"><button aria-label="Close">×</button><img alt="AIM Academy achievers banner"></div>
 
-  <!-- Branches Section -->
-  <section id="branches">
-    <div class="section-title">
-      <span>Visit or Call Us</span>
-      <h2>Our Branches in Nagpur</h2>
-      <p>Choose the branch closest to you for demo lectures, counselling, and admissions.</p>
+<!-- Demo banner -->
+<section style="padding-top:10px;padding-bottom:20px">
+  <div class="demo rv">
+    <div><h3>Free Demo Lecture + Scholarship Test</h3><p>Aao, khud dekho padhai ka tareeka. Demo class attend karo aur scholarship test ke through fees me chhoot pao. Seats limited hain.</p></div>
+    <a href="#enquiry" class="btn">Reserve My Seat</a>
+  </div>
+</section>
+
+<!-- Batches -->
+<section id="batches">
+  <div class="title rv"><span>Pick Your Batch</span><h2>Batches for Every Class</h2><p>Fees, timings aur batch start dates ke liye counsellor se baat karo.</p></div>
+  <div class="g4">
+    <div class="card rv"><span class="tag">Class 9–10</span><h3>Foundation</h3><p>Maths, Science aur Olympiad-level base.</p><a href="#enquiry" class="btn btn-navy" data-class="9th">Enquire</a></div>
+    <div class="card rv"><span class="tag">Class 11</span><h3>JEE / NEET / HSC</h3><p>Naye syllabus ka strong concept building.</p><a href="#enquiry" class="btn btn-navy" data-class="11th">Enquire</a></div>
+    <div class="card rv"><span class="tag">Class 12</span><h3>JEE / NEET / HSC</h3><p>Full revision, test series aur boards ki taiyari.</p><a href="#enquiry" class="btn btn-navy" data-class="12th">Enquire</a></div>
+    <div class="card rv"><span class="tag">Dropper</span><h3>Repeater Batch</h3><p>Ek aur attempt, sahi strategy ke saath.</p><a href="#enquiry" class="btn btn-navy" data-class="Dropper">Enquire</a></div>
+  </div>
+</section>
+
+<!-- Key features -->
+<section style="padding-top:10px">
+  <div class="title rv"><span>Key Features</span><h2>Padhai Ke Saath Poori Support</h2></div>
+  <div class="g4">
+    <div class="why rv"><b>📚</b><h4>Notes & Test Series</h4><p>Complete guidance, notes aur regular tests.</p></div>
+    <div class="why rv"><b>🎓</b><h4>IIT / NIT Faculty</h4><p>Experienced teachers, exam-oriented study.</p></div>
+    <div class="why rv"><b>🙋</b><h4>Individual Attention</h4><p>Har student par personal dhyan.</p></div>
+    <div class="why rv"><b>❄️</b><h4>AC Classrooms</h4><p>Smart board teaching ke saath.</p></div>
+    <div class="why rv"><b>🏠</b><h4>Hostel & Mess</h4><p>Bahar se aane walon ke liye suvidha.</p></div>
+    <div class="why rv"><b>📖</b><h4>Library & DPP Solving</h4><p>Practice aur doubt clearing ek jagah.</p></div>
+    <div class="why rv"><b>📱</b><h4>Parent Portal</h4><p>Attendance aur marks ka live update.</p></div>
+    <div class="why rv"><b>📹</b><h4>CCTV Surveillance</h4><p>Safe aur anushasit mahaul.</p></div>
+  </div>
+</section>
+
+<!-- Portal -->
+<section id="portals" style="padding-top:10px">
+  <div class="portal rv">
+    <div><h3>Digital Parent Portal</h3><p>Attendance, weekly test scores aur academy updates, kabhi bhi online.</p></div>
+    <a href="https://parent.aimiitmedicalnagpur.in" target="_blank" rel="noopener" class="btn btn-red">Parent Portal Login</a>
+  </div>
+</section>
+
+<!-- Enquiry -->
+<section id="enquiry">
+  <div class="formwrap">
+    <div class="rv">
+      <h2>Book Your Free Demo Class</h2>
+      <p style="color:var(--muted)">Form bharo, hamari team aapko jaldi call karegi.</p>
+      <ul><li>Free demo lecture</li><li>Scholarship test ki jaankari</li><li>Fees aur batch timing details</li></ul>
     </div>
-    <div class="grid-2">
-      <!-- Branch 1 -->
-      <div class="branch-card">
-        <span class="branch-badge">Branch 1</span>
-        <h3>Nandanvan Branch</h3>
-        <p class="branch-info">
-          <strong>Address:</strong> 2nd Floor, Nandanvan Cement Road, Opp. Nirmal Bank, Shakambari Stationery, Nagpur.<br><br>
-          <strong>Phone / WhatsApp:</strong> +91 84462 09780
-        </p>
-        <div class="branch-actions">
+    <form id="enqForm" class="rv" novalidate>
+      <label for="f-name">Student Name</label>
+      <input id="f-name" name="name" required autocomplete="name" placeholder="Student ka naam">
+      <label for="f-phone">Parent / Student Mobile</label>
+      <input id="f-phone" name="phone" type="tel" inputmode="numeric" required maxlength="10" autocomplete="tel" placeholder="10-digit mobile number">
+      <div class="row">
+        <div><label for="f-class">Class</label>
+          <select id="f-class" name="class" required><option value="">Select</option><option>9th</option><option>10th</option><option>11th</option><option>12th</option><option>Dropper</option></select></div>
+        <div><label for="f-course">Course</label>
+          <select id="f-course" name="course" required><option value="">Select</option><option>IIT-JEE</option><option>NEET</option><option>NDA</option><option>MHT-CET</option><option>Board (CBSE/State)</option><option>Foundation</option></select></div>
+      </div>
+      <label for="f-branch">Preferred Branch</label>
+      <select id="f-branch" name="branch"><option>Nandanvan</option><option>Vaishali Nagar</option></select>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <button type="submit" class="btn btn-red">Request Free Demo</button>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:20px">
+  <div class="title rv"><span>FAQ</span><h2>Aksar Puche Jaane Wale Sawal</h2></div>
+  <div style="max-width:800px;margin:auto">
+    <details><summary>Kya demo class free hai?</summary><p>Haan, demo lecture ke liye form bharo ya branch par call/WhatsApp karo. Hamari team aapko timing batayegi.</p></details>
+    <details><summary>Fees kitni hai aur batch kab start hota hai?</summary><p>Fees class aur course ke hisaab se alag hoti hai. Sahi jaankari ke liye apne nazdiki branch par call ya WhatsApp karo.</p></details>
+    <details><summary>Test series kab hoti hai?</summary><p>Weekly tests hote hain, aur result parent portal par dekh sakte hain.</p></details>
+    <details><summary>Doubts kaise solve hote hain?</summary><p>Dedicated doubt solving sessions hote hain, taaki koi concept adhura na rahe.</p></details>
+    <details><summary>Kaunse boards ke liye coaching hai?</summary><p>9th se 12th tak CBSE aur State Board, saath me JEE Mains + Advanced, NEET, NDA aur MHT-CET ke batches.</p></details>
+    <details><summary>Hostel aur mess ki suvidha hai?</summary><p>Haan, hostel aur mess facility available hai. Details ke liye apni nazdiki branch par call karo.</p></details>
+    <details><summary>Parents progress kaise dekhenge?</summary><p>Parent Portal par login karke attendance aur test scores dekh sakte hain.</p></details>
+  </div>
+</section>
+
+<!-- Branches -->
+<section id="branches" style="padding-top:20px">
+  <div class="title rv"><span>Visit or Call Us</span><h2>Our Branches in Nagpur</h2><p>Demo lecture, counselling aur admission ke liye apni nazdiki branch chuno.</p></div>
+  <div class="g2">
+    <div class="branch rv">
+      <div class="branch-b">
+        <span class="bb">Branch 1</span><h3>Nandanvan Branch</h3>
+        <p class="info"><strong>Address:</strong> 2nd Floor, Nandanvan Cement Road, Opp. Nirmal Bank, Shakambari Sabhagruh, Nagpur.<br><br><strong>Contact:</strong> Gajraj Sir, +91 84462 09780</p>
+        <div class="acts">
           <a href="tel:+918446209780" class="btn btn-navy">📞 Call Now</a>
-          <a href="https://wa.me/918446209780?text=Hello%20AIM%20Academy%20Nandanvan%2C%20I%20want%20to%20enquire%20about%20admissions." target="_blank" class="btn btn-wa">💬 WhatsApp</a>
+          <a href="https://wa.me/918446209780?text=Hello%20AIM%20Academy%20Nandanvan%2C%20I%20want%20to%20enquire%20about%20admissions." target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Nandanvan+Cement+Road+Nirmal+Bank+Nagpur" target="_blank" rel="noopener" class="btn btn-red">📍 Directions</a>
         </div>
       </div>
-
-      <!-- Branch 2 -->
-      <div class="branch-card">
-        <span class="branch-badge">Branch 2</span>
-        <h3>Vaishali Nagar Branch</h3>
-        <p class="branch-info">
-          <strong>Address:</strong> Pl. No. 95, First Floor, Vaishali Nagar Main Road, Opp. Olive Hospital, Nagpur.<br><br>
-          <strong>Phone / WhatsApp:</strong> +91 77210 02907
-        </p>
-        <div class="branch-actions">
+      <iframe title="Nandanvan branch map" loading="lazy" src="https://www.google.com/maps?q=Nandanvan+Cement+Road+Nirmal+Bank+Nagpur&output=embed"></iframe>
+    </div>
+    <div class="branch rv">
+      <div class="branch-b">
+        <span class="bb">Branch 2</span><h3>Vaishali Nagar Branch</h3>
+        <p class="info"><strong>Address:</strong> Pl. No. 95, First Floor, Vaishali Nagar Main Road, Opp. Olive Hospital, Nagpur.<br><br><strong>Contact:</strong> Aman Sir, +91 77210 02907</p>
+        <div class="acts">
           <a href="tel:+917721002907" class="btn btn-navy">📞 Call Now</a>
-          <a href="https://wa.me/917721002907?text=Hello%20AIM%20Academy%20Vaishali%20Nagar%2C%20I%20want%20to%20enquire%20about%20admissions." target="_blank" class="btn btn-wa">💬 WhatsApp</a>
+          <a href="https://wa.me/917721002907?text=Hello%20AIM%20Academy%20Vaishali%20Nagar%2C%20I%20want%20to%20enquire%20about%20admissions." target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Olive+Hospital+Vaishali+Nagar+Nagpur" target="_blank" rel="noopener" class="btn btn-red">📍 Directions</a>
         </div>
       </div>
+      <iframe title="Vaishali Nagar branch map" loading="lazy" src="https://www.google.com/maps?q=Olive+Hospital+Vaishali+Nagar+Nagpur&output=embed"></iframe>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Footer -->
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <h4><span>AIM</span> ACADEMY</h4>
-        <p>AIM IIT & Medical Academy, Nagpur. Dedicated to academic excellence in IIT-JEE, NEET, CBSE & Maharashtra State Board.</p>
-      </div>
-      <div class="footer-links">
-        <h5>Quick Links</h5>
-        <a href="#courses">Courses</a>
-        <a href="#branches">Branches</a>
-        <a href="https://parents.aimiitmedicalnagpur.in" target="_blank">Parent Portal</a>
-      </div>
-      <div class="footer-links">
-        <h5>Contact Numbers</h5>
-        <a href="tel:+918446209780">Nandanvan: 8446209780</a>
-        <a href="tel:+917721002907">Vaishali Nagar: 7721002907</a>
-      </div>
-    </div>
-    <div class="copyright">
-      © 2026 AIM Academy, Nagpur. All Rights Reserved.
-    </div>
-  </footer>
+<footer>
+  <div class="fin">
+    <div><h4><span>AIM</span> ACADEMY</h4><p>AIM IIT & Medical Academy, Nagpur. Dedicated to academic excellence in IIT-JEE, NEET, CBSE & Maharashtra State Board.</p></div>
+    <div><h5>Quick Links</h5><a href="#courses">Courses</a><a href="#results">Results</a><a href="#faq">FAQ</a><a href="https://parent.aimiitmedicalnagpur.in" target="_blank" rel="noopener">Parent Portal</a></div>
+    <div><h5>Contact</h5><a href="tel:+918446209780">Nandanvan: 8446209780</a><a href="tel:+917721002907">Vaishali Nagar: 7721002907</a></div>
+  </div>
+  <div class="copy">© 2026 AIM Academy, Nagpur. All Rights Reserved. <a href="https://crm.aimiitmedicalnagpur.in" rel="noopener">Staff</a></div>
+</footer>
 
+<a class="fab" href="https://wa.me/918446209780?text=Hello%20AIM%20Academy%2C%20I%20want%20to%20enquire%20about%20admissions." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+<div class="sticky">
+  <a href="tel:+918446209780">📞 Call</a>
+  <a href="https://wa.me/918446209780?text=Hello%20AIM%20Academy%2C%20I%20want%20to%20enquire%20about%20admissions." target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a href="#enquiry">🎯 Free Demo</a>
+</div>
+
+<script>
+// EDIT: Google Apps Script Web App URL yahan paste karo (form data Google Sheet me jayega)
+var FORM_URL = "https://script.google.com/macros/s/AKfycbzAwcxHMYr2717y_tgybtk1OaKYXR1lxIUzO7WAjV7gkd-t-faTsL5bZw6d5aRZKCMd/exec";
+
+// Reveal on scroll
+var io = "IntersectionObserver" in window ? new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+},{threshold:.12}) : null;
+document.querySelectorAll(".rv").forEach(function(el){ io ? io.observe(el) : el.classList.add("in"); });
+
+// Counters
+document.querySelectorAll("[data-count]").forEach(function(el){
+  var end = +el.dataset.count, t0 = null;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){ return; }
+  function step(ts){ t0 = t0 || ts; var p = Math.min((ts-t0)/1400,1); el.textContent = Math.round(end*p); if(p<1) requestAnimationFrame(step); }
+  el.textContent = "0"; requestAnimationFrame(step);
+});
+
+// Banner lightbox
+var lb = document.getElementById("lb"), lbImg = lb.querySelector("img");
+document.getElementById("banner").addEventListener("click", function(){ lbImg.src = this.querySelector("img").src; lb.classList.add("on"); });
+lb.addEventListener("click", function(){ lb.classList.remove("on"); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") lb.classList.remove("on"); });
+
+// Prefill form from card buttons
+document.querySelectorAll("[data-course]").forEach(function(a){ a.addEventListener("click", function(){ document.getElementById("f-course").value = a.dataset.course; }); });
+document.querySelectorAll("[data-class]").forEach(function(a){ a.addEventListener("click", function(){ document.getElementById("f-class").value = a.dataset.class; }); });
+
+// Enquiry form -> Google Sheet
+document.getElementById("enqForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var f = e.target, el = f.elements, msg = document.getElementById("msg"), btn = f.querySelector("button[type=submit]");
+  var d = { name:el.name.value.trim(), phone:el.phone.value.trim(), class:el["class"].value, course:el.course.value, branch:el.branch.value, website:el.website.value };
+  msg.className = "msg";
+  if(!d.name || !/^[6-9]\d{9}$/.test(d.phone) || !d.class || !d.course){ msg.classList.add("err"); msg.textContent = "Naam, sahi 10-digit mobile, class aur course bharo."; return; }
+  if(!FORM_URL){ msg.classList.add("err"); msg.textContent = "Form abhi connected nahi hai. Kripya call karein."; return; }
+  btn.disabled = true; msg.textContent = "Bhej rahe hain...";
+  fetch(FORM_URL, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body:JSON.stringify(d) })
+    .then(function(){ msg.classList.add("ok"); msg.textContent = "Shukriya! Hamari team jaldi aapko call karegi."; f.reset(); btn.disabled = false; })
+    .catch(function(){ msg.classList.add("err"); msg.textContent = "Kuch gadbad hui. Kripya call karein."; btn.disabled = false; });
+});
+</script>
 </body>
 </html>
