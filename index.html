@@ -21,7 +21,7 @@
 {"@type":"EducationalOrganization","name":"AIM Academy Vaishali Nagar","telephone":"+917721002907","address":{"@type":"PostalAddress","streetAddress":"Pl. No. 95, First Floor, Vaishali Nagar Main Road, Opp. Olive Hospital","addressLocality":"Nagpur","addressRegion":"Maharashtra","addressCountry":"IN"}}]}
 </script>
 <style>
-:root{--navy:#212541;--navy-d:#16192e;--red:#d9281c;--red-d:#b51f15;--bg:#f4f7fc;--white:#fff;--text:#1e2438;--muted:#55607a;--border:#dce4f2;--wa:#25d366;--wa-d:#1da851}
+:root{--navy:#212541;--navy-d:#16192e;--red:#d9281c;--red-d:#b51f15;--gold:#f59e0b;--bg:#f4f7fc;--white:#fff;--text:#1e2438;--muted:#55607a;--border:#dce4f2;--wa:#25d366;--wa-d:#1da851}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{background:var(--bg);color:var(--text);line-height:1.6;padding-bottom:0}
@@ -85,25 +85,22 @@ section{padding:60px 20px;max-width:1150px;margin:auto}
 .card li::before{content:"✔";color:var(--red);font-weight:700}
 .card .btn{margin-top:14px;width:100%;padding:10px}
 
-/* Reveal only on scroll for lower sections */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .rv.in{opacity:1;transform:none}
 
-/* Results */
-.tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:26px}
-.tabs button{background:var(--white);border:2px solid var(--border);color:var(--navy);font-weight:600;font-size:.88rem;padding:8px 20px;border-radius:30px;cursor:pointer}
-.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.res{position:relative;aspect-ratio:3/4;background:#e9effa;border-radius:14px;overflow:hidden;border:1px solid var(--border);cursor:zoom-in}
-.res img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
-.res:hover img{transform:scale(1.04)}
-.res.empty{cursor:default;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem;font-weight:600;text-align:center;padding:10px}
-.res.empty img{display:none}
-.res.empty::after{content:"Result photo yahan aayegi"}
-.res.hide{display:none}
-.lb{position:fixed;inset:0;background:rgba(10,12,24,.92);z-index:3000;display:none;align-items:center;justify-content:center;padding:20px}
+/* Banner & Gallery */
+.banner{max-width:640px;margin:auto;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 10px 30px rgba(33,37,65,.12);cursor:zoom-in}
+.banner img{width:100%;height:auto;display:block}
+.gal-item{position:relative;aspect-ratio:4/3;background:#e9effa;border-radius:14px;overflow:hidden;border:1px solid var(--border);cursor:zoom-in}
+.gal-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.gal-item:hover img{transform:scale(1.05)}
+.gal-item.empty{cursor:default;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.82rem;font-weight:600;text-align:center;padding:12px}
+.gal-item.empty img{display:none}
+.gal-item.empty::after{content:attr(data-label)}
+.lb{position:fixed;inset:0;background:rgba(10,12,24,.92);z-index:3000;display:none;align-items:flex-start;justify-content:center;padding:20px;overflow:auto}
 .lb.on{display:flex}
-.lb img{max-width:100%;max-height:92vh;border-radius:10px}
-.lb button{position:absolute;top:14px;right:18px;background:#fff;border:none;border-radius:50%;width:40px;height:40px;font-size:1.3rem;cursor:pointer}
+.lb img{width:min(100%,900px);margin:auto;border-radius:10px}
+.lb button{position:fixed;top:14px;right:18px;background:#fff;border:none;border-radius:50%;width:40px;height:40px;font-size:1.3rem;cursor:pointer}
 
 /* Demo banner */
 .demo{background:linear-gradient(135deg,var(--red),#a81b11);color:#fff;border-radius:20px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
@@ -118,8 +115,8 @@ section{padding:60px 20px;max-width:1150px;margin:auto}
 .why p{font-size:.84rem;color:var(--muted)}
 
 /* Testimonials */
-.quote{background:var(--white);border:1px solid var(--border);border-left:5px solid var(--red);border-radius:14px;padding:24px}
-.quote p{font-size:.93rem;margin-bottom:12px}
+.quote{background:var(--white);border:1px solid var(--border);border-left:5px solid var(--red);border-radius:14px;padding:24px;box-shadow:0 4px 14px rgba(33,37,65,.04)}
+.quote p{font-size:.93rem;margin-bottom:12px;color:var(--text)}
 .quote strong{color:var(--navy);font-size:.88rem}
 .quote small{display:block;color:var(--muted)}
 
@@ -152,9 +149,12 @@ details[open] summary::after{content:"−"}
 details p{color:var(--muted);font-size:.92rem;padding-bottom:16px}
 
 /* Branches */
-.branch{background:var(--white);border-radius:16px;border:1px solid var(--border);border-top:5px solid var(--red);overflow:hidden}
+.branch{background:var(--white);border-radius:16px;border:1px solid var(--border);border-top:5px solid var(--navy);overflow:hidden;position:relative;transition:transform .2s}
 .branch-b{padding:26px}
-.bb{display:inline-block;background:#fdecec;color:var(--red);font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.bb{display:inline-block;background:#e9effa;color:var(--navy);font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:8px;margin-right:6px}
+/* Vaishali Nagar Highlight */
+.branch.featured{border:2px solid var(--red);border-top:6px solid var(--red);box-shadow:0 12px 32px rgba(217,40,28,.16)}
+.bb-hot{display:inline-block;background:var(--red);color:#fff;font-size:.76rem;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:8px}
 .branch h3{font-size:1.3rem;color:var(--navy);margin-bottom:10px}
 .branch .info{font-size:.92rem;color:var(--muted);margin-bottom:16px}
 .branch .info strong{color:var(--navy)}
@@ -172,8 +172,15 @@ footer{background:var(--navy);color:#dce4f5;padding:40px 20px 24px;margin-top:30
 .copy{text-align:center;font-size:.8rem;color:#9aa8c7;margin-top:18px}
 .copy a{color:#7d8bb0;text-decoration:none;margin-left:10px;font-size:.75rem}
 
-/* Floating */
-.fab{position:fixed;right:20px;bottom:22px;width:58px;height:58px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:1500;text-decoration:none;font-size:1.8rem;animation:pulse 2.4s infinite}
+/* Floating WhatsApp Menu */
+.fab-wrap{position:fixed;right:20px;bottom:22px;z-index:1500}
+.fab{width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;border:none;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.3);font-size:1.8rem;cursor:pointer;animation:pulse 2.4s infinite}
+.wa-menu{position:absolute;right:0;bottom:70px;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.18);padding:10px;width:230px;display:none;flex-direction:column;gap:8px}
+.wa-menu.on{display:flex}
+.wa-menu a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:.84rem;font-weight:600;background:#f4f7fc;color:var(--navy)}
+.wa-menu a:hover{background:var(--wa);color:#fff}
+.wa-menu a.hot{border:1.5px solid var(--red);background:#fdecec;color:var(--red)}
+.wa-menu a.hot:hover{background:var(--red);color:#fff}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 .sticky{display:none}
 
@@ -183,7 +190,7 @@ footer{background:var(--navy);color:#dce4f5;padding:40px 20px 24px;margin-top:30
 .hero h2{font-size:1.9rem}
 .nav{justify-content:center;text-align:center}
 nav{justify-content:center;gap:12px}
-.fab{display:none}
+.fab-wrap{display:none}
 .sticky{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:1500;background:var(--white);border-top:2px solid var(--border);box-shadow:0 -4px 14px rgba(0,0,0,.1)}
 .sticky a{padding:12px 4px;text-align:center;font-weight:700;font-size:.85rem;text-decoration:none}
 .sticky a:nth-child(1){color:var(--navy)}
@@ -192,16 +199,11 @@ nav{justify-content:center;gap:12px}
 footer{padding-bottom:80px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
-.banner{max-width:640px;margin:auto;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 10px 30px rgba(33,37,65,.12);cursor:zoom-in}
-.banner img{width:100%;height:auto;display:block}
-.lb{overflow:auto;align-items:flex-start!important}
-.lb img{max-height:none!important;width:min(100%,900px);margin:auto}
-.lb button{position:fixed}
 </style>
 </head>
 <body>
 
-<div class="topbar">🎯 Free Demo Class & Scholarship Test — Limited Seats! <a href="#enquiry">Register now</a></div>
+<div class="topbar">🔥 Admissions Open at Vaishali Nagar (Opp. Olive Hospital) & Nandanvan — Free Demo Class! <a href="#enquiry">Register now</a></div>
 
 <header>
   <div class="nav">
@@ -224,7 +226,7 @@ footer{padding-bottom:80px}
 <div class="hero">
   <div class="hero-in">
     <div>
-      <div class="badge">🎓 Admissions Open for 2026–27 Batch</div>
+      <div class="badge">🎓 Admissions Open for 2026–27 Batch • Vaishali Nagar & Nandanvan</div>
       <h2>Your Goal, Our Guidance — <span>AIM Academy</span> Nagpur</h2>
       <p>Focused coaching for IIT-JEE, NEET, CBSE and Maharashtra State Board (SSC & HSC) with weekly test series, personal mentoring and live parent progress tracking.</p>
       <div class="hero-actions">
@@ -235,7 +237,7 @@ footer{padding-bottom:80px}
     <div class="hero-card">
       <img src="logo.png" alt="AIM Academy" onerror="this.style.display='none'">
       <h3 style="font-size:1.2rem">AIM IIT & Medical Academy</h3>
-      <p style="font-size:.85rem;color:#d0daf0;margin:4px 0 0">Building Strong Concepts & Top Results</p>
+      <p style="font-size:.85rem;color:#d0daf0;margin:4px 0 0">Trusted by Nagpur Parents & Students</p>
       <div class="stats">
         <div class="stat"><strong><span data-count="90">90</span>+</strong><span>Achievers & Selections</span></div>
         <div class="stat"><strong><span data-count="2">2</span></strong><span>Nagpur Branches</span></div>
@@ -274,15 +276,14 @@ footer{padding-bottom:80px}
 <!-- Results -->
 <section id="results" style="padding-top:20px">
   <div class="title rv"><span>Our Pride</span><h2>Our Aim Achievers</h2><p>IIT, NIT, GMC, MBBS, BAMS aur top JEE / Board scorers. Photo par tap karke bada dekho.</p></div>
-  <!-- EDIT: banner badalna ho to results-banner.jpg replace kar do -->
   <div class="banner rv" id="banner" title="Tap to enlarge"><img src="results-banner.jpg" width="1400" height="2163" loading="lazy" alt="AIM Academy achievers: IIT, NIT, GMC, MBBS and BAMS selections and top JEE scores"></div>
 </section>
-<div class="lb" id="lb"><button aria-label="Close">×</button><img alt="AIM Academy achievers banner"></div>
+<div class="lb" id="lb"><button aria-label="Close">×</button><img alt="AIM Academy preview"></div>
 
 <!-- Demo banner -->
 <section style="padding-top:10px;padding-bottom:20px">
   <div class="demo rv">
-    <div><h3>Free Demo Lecture + Scholarship Test</h3><p>Aao, khud dekho padhai ka tareeka. Demo class attend karo aur scholarship test ke through fees me chhoot pao. Seats limited hain.</p></div>
+    <div><h3>Free Demo Lecture + Scholarship Test</h3><p>Aao, khud dekho padhai ka tareeka. Demo class attend karo aur scholarship test ke through fees me upto 50% chhoot pao. Seats limited hain.</p></div>
     <a href="#enquiry" class="btn">Reserve My Seat</a>
   </div>
 </section>
@@ -310,6 +311,37 @@ footer{padding-bottom:80px}
     <div class="why rv"><b>📖</b><h4>Library & DPP Solving</h4><p>Practice aur doubt clearing ek jagah.</p></div>
     <div class="why rv"><b>📱</b><h4>Parent Portal</h4><p>Attendance aur marks ka live update.</p></div>
     <div class="why rv"><b>📹</b><h4>CCTV Surveillance</h4><p>Safe aur anushasit mahaul.</p></div>
+  </div>
+</section>
+
+<!-- Classroom Photo Gallery -->
+<section id="gallery" style="padding-top:10px">
+  <div class="title rv"><span>Campus Life</span><h2>Our Classrooms & Facilities</h2><p>AC smart classrooms aur disciplined study environment.</p></div>
+  <!-- EDIT: Apne folder me campus-1.jpg se campus-4.jpg daal doge to photos automatic dikh jayengi -->
+  <div class="g4">
+    <div class="gal-item rv" data-label="Vaishali Nagar Classroom"><img src="campus-1.jpg" loading="lazy" alt="Vaishali Nagar AC Classroom" onerror="this.parentElement.classList.add('empty')"></div>
+    <div class="gal-item rv" data-label="Smart Board Lecture"><img src="campus-2.jpg" loading="lazy" alt="Smart Board Lecture" onerror="this.parentElement.classList.add('empty')"></div>
+    <div class="gal-item rv" data-label="Doubt Solving & Library"><img src="campus-3.jpg" loading="lazy" alt="Doubt Solving Session" onerror="this.parentElement.classList.add('empty')"></div>
+    <div class="gal-item rv" data-label="Weekly Test Series"><img src="campus-4.jpg" loading="lazy" alt="Weekly Test Series" onerror="this.parentElement.classList.add('empty')"></div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="reviews" style="padding-top:10px">
+  <div class="title rv"><span>Student Voices</span><h2>What Parents & Students Say</h2></div>
+  <div class="g3">
+    <div class="quote rv">
+      <p>"Vaishali Nagar branch me environment kaafi disciplined hai. Weekly test ke baad direct Parent Portal pe marks aur attendance mil jaati hai."</p>
+      <strong>Parent of Class 12 Student</strong><small>Vaishali Nagar Branch</small>
+    </div>
+    <div class="quote rv">
+      <p>"Doubt solving sessions ki wajah se mere Physics aur Chemistry ke basics clear ho gaye. Teachers har student par personal dhyan dete hain."</p>
+      <strong>Class 11 JEE Student</strong><small>Vaishali Nagar Branch</small>
+    </div>
+    <div class="quote rv">
+      <p>"Gajraj Sir aur team ki guidance se board aur entrance dono ki taiyari ek saath easily manage ho rahi hai. Best coaching in Nagpur."</p>
+      <strong>Class 12 NEET Student</strong><small>Nandanvan Branch</small>
+    </div>
   </div>
 </section>
 
@@ -341,7 +373,7 @@ footer{padding-bottom:80px}
           <select id="f-course" name="course" required><option value="">Select</option><option>IIT-JEE</option><option>NEET</option><option>NDA</option><option>MHT-CET</option><option>Board (CBSE/State)</option><option>Foundation</option></select></div>
       </div>
       <label for="f-branch">Preferred Branch</label>
-      <select id="f-branch" name="branch"><option>Nandanvan</option><option>Vaishali Nagar</option></select>
+      <select id="f-branch" name="branch"><option>Nandanvan</option><option selected>Vaishali Nagar</option></select>
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <button type="submit" class="btn btn-red">Request Free Demo</button>
       <div class="msg" id="msg" role="status"></div>
@@ -379,9 +411,11 @@ footer{padding-bottom:80px}
       </div>
       <iframe title="Nandanvan branch map" loading="lazy" src="https://www.google.com/maps?q=Nandanvan+Cement+Road+Nirmal+Bank+Nagpur&output=embed"></iframe>
     </div>
-    <div class="branch rv">
+
+    <div class="branch featured rv">
       <div class="branch-b">
-        <span class="bb">Branch 2</span><h3>Vaishali Nagar Branch</h3>
+        <span class="bb">Branch 2</span><span class="bb-hot">⭐ Now Open • Admissions Open</span>
+        <h3>Vaishali Nagar Branch</h3>
         <p class="info"><strong>Address:</strong> Pl. No. 95, First Floor, Vaishali Nagar Main Road, Opp. Olive Hospital, Nagpur.<br><br><strong>Contact:</strong> Aman Sir, +91 77210 02907</p>
         <div class="acts">
           <a href="tel:+917721002907" class="btn btn-navy">📞 Call Now</a>
@@ -397,21 +431,29 @@ footer{padding-bottom:80px}
 <footer>
   <div class="fin">
     <div><h4><span>AIM</span> ACADEMY</h4><p>AIM IIT & Medical Academy, Nagpur. Dedicated to academic excellence in IIT-JEE, NEET, CBSE & Maharashtra State Board.</p></div>
-    <div><h5>Quick Links</h5><a href="#courses">Courses</a><a href="#results">Results</a><a href="#faq">FAQ</a><a href="https://parent.aimiitmedicalnagpur.in" target="_blank" rel="noopener">Parent Portal</a><a href="https://github.com/gulamsk09/Aim-web/releases/download/v1.0/parent-webview.apk" target="_blank" rel="noopener">Download Parent App</a></div>
+    <div><h5>Quick Links</h5><a href="#courses">Courses</a><a href="#results">Results</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a><a href="https://parent.aimiitmedicalnagpur.in" target="_blank" rel="noopener">Parent Portal</a><a href="https://github.com/gulamsk09/Aim-web/releases/download/v1.0/parent-webview.apk" target="_blank" rel="noopener">Download Parent App</a></div>
     <div><h5>Contact</h5><a href="tel:+918446209780">Nandanvan: 8446209780</a><a href="tel:+917721002907">Vaishali Nagar: 7721002907</a></div>
   </div>
   <div class="copy">© 2026 AIM Academy, Nagpur. All Rights Reserved. <a href="https://crm.aimiitmedicalnagpur.in" rel="noopener">Staff</a></div>
 </footer>
 
-<a class="fab" href="https://wa.me/918446209780?text=Hello%20AIM%20Academy%2C%20I%20want%20to%20enquire%20about%20admissions." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+<!-- Floating WhatsApp with both branch options -->
+<div class="fab-wrap">
+  <div class="wa-menu" id="waMenu">
+    <a class="hot" href="https://wa.me/917721002907?text=Hello%20AIM%20Academy%20Vaishali%20Nagar%2C%20I%20want%20to%20enquire%20about%20admissions." target="_blank" rel="noopener"><span>Vaishali Nagar</span><span>Aman Sir →</span></a>
+    <a href="https://wa.me/918446209780?text=Hello%20AIM%20Academy%20Nandanvan%2C%20I%20want%20to%20enquire%20about%20admissions." target="_blank" rel="noopener"><span>Nandanvan</span><span>Gajraj Sir →</span></a>
+  </div>
+  <button class="fab" id="fabBtn" aria-label="Chat on WhatsApp">💬</button>
+</div>
+
 <div class="sticky">
-  <a href="tel:+918446209780">📞 Call</a>
-  <a href="https://wa.me/918446209780?text=Hello%20AIM%20Academy%2C%20I%20want%20to%20enquire%20about%20admissions." target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a href="tel:+917721002907">📞 Call</a>
+  <a href="https://wa.me/917721002907?text=Hello%20AIM%20Academy%20Vaishali%20Nagar%2C%20I%20want%20to%20enquire%20about%20admissions." target="_blank" rel="noopener">💬 WhatsApp</a>
   <a href="#enquiry">🎯 Free Demo</a>
 </div>
 
 <script>
-// EDIT: Google Apps Script Web App URL yahan paste karo (form data Google Sheet me jayega)
+// EDIT: Google Apps Script Web App URL
 var FORM_URL = "https://script.google.com/macros/s/AKfycbzAwcxHMYr2717y_tgybtk1OaKYXR1lxIUzO7WAjV7gkd-t-faTsL5bZw6d5aRZKCMd/exec";
 
 // Reveal on scroll
@@ -428,11 +470,22 @@ document.querySelectorAll("[data-count]").forEach(function(el){
   el.textContent = "0"; requestAnimationFrame(step);
 });
 
-// Banner lightbox
+// Lightbox (Banner + Gallery)
 var lb = document.getElementById("lb"), lbImg = lb.querySelector("img");
 document.getElementById("banner").addEventListener("click", function(){ lbImg.src = this.querySelector("img").src; lb.classList.add("on"); });
+document.querySelectorAll(".gal-item").forEach(function(g){
+  g.addEventListener("click", function(){
+    if(this.classList.contains("empty")) return;
+    lbImg.src = this.querySelector("img").src; lb.classList.add("on");
+  });
+});
 lb.addEventListener("click", function(){ lb.classList.remove("on"); });
-document.addEventListener("keydown", function(e){ if(e.key==="Escape") lb.classList.remove("on"); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ lb.classList.remove("on"); waMenu.classList.remove("on"); } });
+
+// Floating WhatsApp Menu
+var fabBtn = document.getElementById("fabBtn"), waMenu = document.getElementById("waMenu");
+fabBtn.addEventListener("click", function(e){ e.stopPropagation(); waMenu.classList.toggle("on"); });
+document.addEventListener("click", function(){ waMenu.classList.remove("on"); });
 
 // Prefill form from card buttons
 document.querySelectorAll("[data-course]").forEach(function(a){ a.addEventListener("click", function(){ document.getElementById("f-course").value = a.dataset.course; }); });
