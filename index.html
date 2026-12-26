@@ -88,15 +88,31 @@ section{padding:60px 20px;max-width:1150px;margin:auto}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .rv.in{opacity:1;transform:none}
 
-/* Banner & Gallery */
+/* Banner, Inspiration & Gallery */
 .banner{max-width:640px;margin:auto;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 10px 30px rgba(33,37,65,.12);cursor:zoom-in}
 .banner img{width:100%;height:auto;display:block}
+.insp-card{max-width:520px;margin:auto;border-radius:18px;overflow:hidden;border:2px solid var(--border);background:var(--white);box-shadow:0 10px 30px rgba(33,37,65,.1);cursor:zoom-in}
+.insp-card img{width:100%;height:auto;display:block}
+.insp-card.empty{cursor:default;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;font-weight:600;padding:20px;text-align:center}
+.insp-card.empty img{display:none}
+.insp-card.empty::after{content:"Upload: inspiration.jpg"}
+
 .gal-item{position:relative;aspect-ratio:4/3;background:#e9effa;border-radius:14px;overflow:hidden;border:1px solid var(--border);cursor:zoom-in}
 .gal-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
 .gal-item:hover img{transform:scale(1.05)}
 .gal-item.empty{cursor:default;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.82rem;font-weight:600;text-align:center;padding:12px}
 .gal-item.empty img{display:none}
 .gal-item.empty::after{content:attr(data-label)}
+
+/* 13 Individual Result Photos Grid */
+.res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.res-item{position:relative;aspect-ratio:3/4;background:#e9effa;border-radius:14px;overflow:hidden;border:1px solid var(--border);cursor:zoom-in;box-shadow:0 4px 12px rgba(33,37,65,.06)}
+.res-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.res-item:hover img{transform:scale(1.05)}
+.res-item.empty{cursor:default;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.82rem;font-weight:600;text-align:center;padding:10px}
+.res-item.empty img{display:none}
+.res-item.empty::after{content:attr(data-label)}
+
 .lb{position:fixed;inset:0;background:rgba(10,12,24,.92);z-index:3000;display:none;align-items:flex-start;justify-content:center;padding:20px;overflow:auto}
 .lb.on{display:flex}
 .lb img{width:min(100%,900px);margin:auto;border-radius:10px}
@@ -186,7 +202,7 @@ footer{background:var(--navy);color:#dce4f5;padding:40px 20px 24px;margin-top:30
 
 @media(max-width:850px){
 .hero-in,.g3,.g2,.formwrap{grid-template-columns:1fr}
-.g4{grid-template-columns:1fr 1fr}
+.g4,.res-grid{grid-template-columns:1fr 1fr}
 .hero h2{font-size:1.9rem}
 .nav{justify-content:center;text-align:center}
 nav{justify-content:center;gap:12px}
@@ -248,6 +264,15 @@ footer{padding-bottom:80px}
   </div>
 </div>
 
+<!-- Our Inspiration -->
+<section id="inspiration" style="padding-bottom:20px">
+  <div class="title rv"><span>Guiding Light</span><h2>Our Inspiration</h2></div>
+  <!-- GitHub par photo ka naam: inspiration.jpg -->
+  <div class="insp-card rv" id="inspCard" title="Tap to enlarge">
+    <img src="inspiration.jpg" loading="lazy" alt="Our Inspiration" onerror="this.parentElement.classList.add('empty')">
+  </div>
+</section>
+
 <!-- Courses -->
 <section id="courses">
   <div class="title rv"><span>What We Offer</span><h2>Our Academic Programs</h2><p>Structured batches built for strong fundamentals and exam confidence.</p></div>
@@ -275,8 +300,25 @@ footer{padding-bottom:80px}
 
 <!-- Results -->
 <section id="results" style="padding-top:20px">
-  <div class="title rv"><span>Our Pride</span><h2>Our Aim Achievers</h2><p>IIT, NIT, GMC, MBBS, BAMS aur top JEE / Board scorers. Photo par tap karke bada dekho.</p></div>
+  <div class="title rv"><span>Our Pride</span><h2>Our Aim Achievers</h2><p>IIT, NIT, GMC, MBBS, BAMS aur top JEE / Board scorers. Kisi bhi photo par tap karke bada dekho.</p></div>
   <div class="banner rv" id="banner" title="Tap to enlarge"><img src="results-banner.jpg" width="1400" height="2163" loading="lazy" alt="AIM Academy achievers: IIT, NIT, GMC, MBBS and BAMS selections and top JEE scores"></div>
+
+  <!-- 13 Individual Student Result Photos: result-1.jpg se result-13.jpg -->
+  <div class="res-grid">
+    <div class="res-item rv" data-label="Upload: result-1.jpg"><img src="result-1.jpg" loading="lazy" alt="AIM Achiever 1" onerror="this.parentElement.classList.add('empty')"></div>
+    <div class="res-item rv" data-label="Upload: result-2.jpg"><img src="result-2.jpg" loading="lazy" alt="AIM Achiever 2" onerror="this.parentElement.classList.add('empty')"></div>
+    <div class="res-item rv" data-label="Upload: result-3.jpg"><img src="result-3.jpg" loading="lazy" alt="AIM Achiever 3" onerror="this.parentElement.classList.add('empty')"></div>
+    <div class="res-item rv" data-label="Upload: result-4.jpg"><img src="result-4.jpg" loading="lazy" alt="AIM Achiever 4" onerror="this.parentElement.classList.add('empty')"></div>
+    <div class="res-item rv" data-label="Upload: result-5.jpg"><img src="result-5.jpg" loading="lazy" alt="AIM Achiever 5" onerror="this.parentElement.classList.add('empty')"></div>
+    <div class="res-item rv" data-label="Upload: result-6.jpg"><img src="result-6.jpg" loading="lazy" alt="AIM Achiever 6" onerror="this.parentElement.classList.add('empty')"></div>
+    <div class="res-item rv" data-label="Upload: result-7.jpg"><img src="result-7.jpg" loading="lazy" alt="AIM Achiever 7" onerror="this.parentElement.classList.add('empty')"></div>
+    <div class="res-item rv" data-label="Upload: result-8.jpg"><img src="result-8.jpg" loading="lazy" alt="AIM Achiever 8" onerror="this.parentElement.classList.add('empty')"></div>
+    <div class="res-item rv" data-label="Upload: result-9.jpg"><img src="result-9.jpg" loading="lazy" alt="AIM Achiever 9" onerror="this.parentElement.classList.add('empty')"></div>
+    <div class="res-item rv" data-label="Upload: result-10.jpg"><img src="result-10.jpg" loading="lazy" alt="AIM Achiever 10" onerror="this.parentElement.classList.add('empty')"></div>
+    <div class="res-item rv" data-label="Upload: result-11.jpg"><img src="result-11.jpg" loading="lazy" alt="AIM Achiever 11" onerror="this.parentElement.classList.add('empty')"></div>
+    <div class="res-item rv" data-label="Upload: result-12.jpg"><img src="result-12.jpg" loading="lazy" alt="AIM Achiever 12" onerror="this.parentElement.classList.add('empty')"></div>
+    <div class="res-item rv" data-label="Upload: result-13.jpg"><img src="result-13.jpg" loading="lazy" alt="AIM Achiever 13" onerror="this.parentElement.classList.add('empty')"></div>
+  </div>
 </section>
 <div class="lb" id="lb"><button aria-label="Close">×</button><img alt="AIM Academy preview"></div>
 
@@ -314,15 +356,15 @@ footer{padding-bottom:80px}
   </div>
 </section>
 
-<!-- Classroom Photo Gallery -->
+<!-- Classroom & Hostel Photo Gallery -->
 <section id="gallery" style="padding-top:10px">
-  <div class="title rv"><span>Campus Life</span><h2>Our Classrooms & Facilities</h2><p>AC smart classrooms aur disciplined study environment.</p></div>
-  <!-- EDIT: Apne folder me campus-1.jpg se campus-4.jpg daal doge to photos automatic dikh jayengi -->
+  <div class="title rv"><span>Campus Life</span><h2>Our Classrooms & Hostel</h2><p>AC smart classrooms, hostel facilities aur disciplined study environment.</p></div>
+  <!-- GitHub par photo names: campus-1.jpg, campus-2.jpg, campus-3.jpg, campus-4.jpg -->
   <div class="g4">
-    <div class="gal-item rv" data-label="Vaishali Nagar Classroom"><img src="campus-1.jpg" loading="lazy" alt="Vaishali Nagar AC Classroom" onerror="this.parentElement.classList.add('empty')"></div>
-    <div class="gal-item rv" data-label="Smart Board Lecture"><img src="campus-2.jpg" loading="lazy" alt="Smart Board Lecture" onerror="this.parentElement.classList.add('empty')"></div>
-    <div class="gal-item rv" data-label="Doubt Solving & Library"><img src="campus-3.jpg" loading="lazy" alt="Doubt Solving Session" onerror="this.parentElement.classList.add('empty')"></div>
-    <div class="gal-item rv" data-label="Weekly Test Series"><img src="campus-4.jpg" loading="lazy" alt="Weekly Test Series" onerror="this.parentElement.classList.add('empty')"></div>
+    <div class="gal-item rv" data-label="Upload: campus-1.jpg (Vaishali Nagar Classroom)"><img src="campus-1.jpg" loading="lazy" alt="Vaishali Nagar AC Classroom" onerror="this.parentElement.classList.add('empty')"></div>
+    <div class="gal-item rv" data-label="Upload: campus-2.jpg (Smart Board Lecture)"><img src="campus-2.jpg" loading="lazy" alt="Smart Board Lecture" onerror="this.parentElement.classList.add('empty')"></div>
+    <div class="gal-item rv" data-label="Upload: campus-3.jpg (Doubt Solving & Library)"><img src="campus-3.jpg" loading="lazy" alt="Doubt Solving Session" onerror="this.parentElement.classList.add('empty')"></div>
+    <div class="gal-item rv" data-label="Upload: campus-4.jpg (Hostel & Mess)"><img src="campus-4.jpg" loading="lazy" alt="Hostel & Mess Facility" onerror="this.parentElement.classList.add('empty')"></div>
   </div>
 </section>
 
@@ -470,10 +512,14 @@ document.querySelectorAll("[data-count]").forEach(function(el){
   el.textContent = "0"; requestAnimationFrame(step);
 });
 
-// Lightbox (Banner + Gallery)
+// Lightbox (Banner + Inspiration + Gallery + 13 Results)
 var lb = document.getElementById("lb"), lbImg = lb.querySelector("img");
 document.getElementById("banner").addEventListener("click", function(){ lbImg.src = this.querySelector("img").src; lb.classList.add("on"); });
-document.querySelectorAll(".gal-item").forEach(function(g){
+document.getElementById("inspCard").addEventListener("click", function(){
+  if(this.classList.contains("empty")) return;
+  lbImg.src = this.querySelector("img").src; lb.classList.add("on");
+});
+document.querySelectorAll(".gal-item, .res-item").forEach(function(g){
   g.addEventListener("click", function(){
     if(this.classList.contains("empty")) return;
     lbImg.src = this.querySelector("img").src; lb.classList.add("on");
